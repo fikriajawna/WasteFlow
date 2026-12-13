@@ -113,7 +113,7 @@ streamlit run chatbot_app.py
  **Team RGF BAKSO** (4 members): Razan, Raivand, Riri (ME! ><), Nana.
  | Member | Role |
 |--------|------|
-| Riri | Visual designer. Led user and problem research; created all visual design and the pitch deck. |
+| Riri | Visual designer. Led problem research; created all visual design and the pitch deck. |
 | Razan | Hardware, Firmware, and AI model |
 | Raivand | Hardware and Firmware |
 | Nana | Visual designer and video editor |
