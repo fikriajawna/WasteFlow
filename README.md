@@ -82,7 +82,7 @@ For the Arduino sketches, enter the Wi-Fi and Ubidots values in the config secti
  ### 4. Run the detection
  ```bash
 pip install ultralytics opencv-python pyserial
-python ai/detect_and_send.py
+python code/AI
 ```
  Edit `STREAM_URL` to your ESP32-CAM address and the serial port (e.g. `COM3`) to match your computer. Press `q` to quit.
  ### 5. Run the chatbot
