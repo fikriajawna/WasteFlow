@@ -48,10 +48,10 @@ Question --> Streamlit --> Chroma retrieval (SQLite waste data) --> Gemini --> A
 ## Repository Structure 
 | Name File | Purpose |
 | --------------|---------|
-| [AI](code/AI) | YOLO detection from the ESP32-CAM stream, sends the class to the ESP32 |
-| [servo](code/servo) | Opens and closes the three servos |
-| [ultrasonic-untuk-ubidots](code/ultrasonic-untuk-ubidots) | Counts waste and posts to Ubidots |
-| [streamlit-(UI)](code/streamlit-(UI)) | Streamlit chatbot with Gemini and RAG |
+| [detect_and_send.py](code/detect_and_send.py) | YOLO detection from the ESP32-CAM stream, sends the class to the ESP32 |
+| [servo_control.ino](code/servo_control.ino) | Opens and closes the three servos |
+| [ultrasonic_ubidots.ino](code/ultrasonic_ubidots.ino) | Counts waste and posts to Ubidots |
+| [chatbot_app.py)](code/chatbot_app.py) | Streamlit chatbot with Gemini and RAG |
   
 ## Tech Stack
  - **Hardware:** ESP32, ESP32-CAM, 3 servo motors, 3 ultrasonic sensors
@@ -61,34 +61,41 @@ Question --> Streamlit --> Chroma retrieval (SQLite waste data) --> Gemini --> A
 - **Chatbot:** Streamlit, Google Gemini, LangChain, Chroma, FastEmbed (multilingual-e5-large), SQLite
  
 ## Getting Started
+
 ### 1. Clone
+
 ```bash
 git clone https://github.com/fikriajawna/WasteFlow.git
 cd WasteFlow
 ```
-### 2. Configure secrets
-Never put keys in the code. Create a `.env` file (and add it to `.gitignore`):
-```
-GOOGLE_API_KEY=your-gemini-key
-UBIDOTS_TOKEN=your-ubidots-token
-WIFI_SSID=your-wifi-name
-WIFI_PASSWORD=your-wifi-password
-```
-For the Arduino sketches, enter the Wi-Fi and Ubidots values in the config section at the top of the file (do not commit them).
+
+### 2. Add your own credentials
+
+Never commit real keys to a public repository.
+
+- `ultrasonic_ubidots.ino`: replace `YOUR_WIFI_NAME`, `YOUR_WIFI_PASSWORD` and `YOUR_UBIDOTS_TOKEN` at the top of the file.
+- `chatbot_app.py`: set the environment variable `GOOGLE_API_KEY` to your Gemini API key.
+
 ### 3. Upload the firmware
-1. Open `code servo` in Arduino IDE and upload it to the ESP32 that drives the servos (pins 13, 12, 14).
-2. Open `code ultrasonic untuk ubidots`, set your Wi-Fi and Ubidots device label, and upload it.
+
+1. Open `servo_control.ino` in Arduino IDE (it will offer to move it into a folder of the same name) and upload it to the ESP32 that drives the servos (pins 13, 12, 14).
+2. Do the same for `ultrasonic_ubidots.ino` on a second ESP32 (the pins overlap with the servo sketch, so use two boards).
 3. Flash the ESP32-CAM with a camera streaming sketch and note its stream URL.
- ### 4. Run the detection
- ```bash
+
+### 4. Run the detection
+
+```bash
 pip install ultralytics opencv-python pyserial
-python code/AI
+python detect_and_send.py
 ```
- Edit `STREAM_URL` to your ESP32-CAM address and the serial port (e.g. `COM3`) to match your computer. Press `q` to quit.
- ### 5. Run the chatbot
- ```bash
+
+Edit `STREAM_URL` and `SERIAL_PORT` at the top of the file to match your setup. Press `q` in the video window to quit.
+
+### 5. Run the chatbot
+
+```bash
 pip install streamlit google-generativeai langchain langchain-community chromadb fastembed
-streamlit run chatbot/app.py
+streamlit run chatbot_app.py
 ```
 
 ## Screenshots
