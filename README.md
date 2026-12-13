@@ -17,8 +17,8 @@ Waste is mixed at the moment it is thrown away, which makes recycling harder and
  
 | User | What they get |
 |------|---------------|
-| Society (masyarakat) | Automatic sorting and a chatbot that explains waste categories |
-| Street cleaners (petugas kebersihan) | Live waste counts per category on the dashboard |
+| Society | Automatic sorting and a chatbot that explains waste categories |
+| Street cleaners | Live waste counts per category on the dashboard |
 | Policymakers | Data on the volume and type of waste to support policy |
  
 ## Features
